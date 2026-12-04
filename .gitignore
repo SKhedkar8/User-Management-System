@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+.local-https/
+.env
+.idea/
+.vscode/.ropeproject/

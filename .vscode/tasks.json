@@ -1,0 +1,111 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Setup local HTTPS certificate",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoLogo",
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\scripts\\setup-local-https.ps1"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Backend: Spring Boot (Java 17)",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoLogo",
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\run.ps1"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}\\backend",
+				"env": {
+					"JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.9-hotspot",
+					"PATH": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.9-hotspot\\bin;${env:PATH}",
+					"DB_USERNAME": "user_management_app"
+				}
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"group": "user-management",
+				"reveal": "always",
+				"focus": false
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Frontend: React (port 5500)",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoLogo",
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\run.ps1"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}\\frontend",
+				"env": {
+					"PATH": "C:\\Program Files\\nodejs;${env:PATH}"
+				}
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"group": "user-management",
+				"reveal": "always",
+				"focus": false
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Start Frontend (HTTPS)",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoLogo",
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\run.ps1"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}\\frontend",
+				"env": {
+					"PATH": "C:\\Program Files\\nodejs;${env:PATH}"
+				}
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"group": "user-management",
+				"reveal": "always",
+				"focus": false
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Start User Management System",
+			"dependsOn": [
+				"Backend: Spring Boot (Java 17)",
+				"Frontend: React (port 5500)"
+			],
+			"dependsOrder": "parallel",
+			"problemMatcher": []
+		}
+	]
+}
